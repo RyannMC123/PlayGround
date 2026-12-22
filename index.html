@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Stranded</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game">
+    <canvas id="world"></canvas>
+
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">S</span><div><b>STRANDED</b><small id="dayLabel">DAY 1 · MORNING</small></div></div>
+      <div class="top-actions">
+        <button id="soundBtn" class="icon-btn" title="Toggle sound">♪</button>
+        <button id="pauseBtn" class="icon-btn" title="Pause">Ⅱ</button>
+      </div>
+    </header>
+
+    <section class="vitals panel">
+      <div class="vital"><span class="vital-icon heart">♥</span><div><label>Health</label><div class="bar"><i id="healthBar"></i></div></div><b id="healthText">100</b></div>
+      <div class="vital"><span class="vital-icon hunger">●</span><div><label>Hunger</label><div class="bar"><i id="hungerBar"></i></div></div><b id="hungerText">100</b></div>
+      <div class="vital"><span class="vital-icon thirst">◆</span><div><label>Thirst</label><div class="bar"><i id="thirstBar"></i></div></div><b id="thirstText">100</b></div>
+      <div class="vital"><span class="vital-icon temp">◒</span><div><label>Warmth</label><div class="bar"><i id="warmthBar"></i></div></div><b id="warmthText">100</b></div>
+    </section>
+
+    <aside class="quest panel">
+      <div class="panel-title"><span>Survival</span><small id="objectiveCount">1/3</small></div>
+      <button class="objective active" data-action="shelter"><i>⌂</i><span><b>Build shelter</b><small id="shelterGoal">Gather 5 Palm Leaves</small></span></button>
+      <button class="objective" data-action="fire"><i>♨</i><span><b>Light a fire</b><small id="fireGoal">Gather 3 Wood</small></span></button>
+      <button class="objective" data-action="signal"><i>⚑</i><span><b>Make a signal</b><small id="signalGoal">Find 10 Flint</small></span></button>
+    </aside>
+
+    <aside class="inventory panel">
+      <div class="panel-title"><span>Backpack</span><small id="capacity">0/12</small></div>
+      <div id="inventoryGrid" class="inventory-grid"></div>
+    </aside>
+
+    <div id="weather" class="weather"><span id="weatherIcon">☀</span><div><small>WEATHER</small><b id="weatherText">Clear</b></div></div>
+
+    <div id="interaction" class="interaction hidden"><kbd>E</kbd><span id="interactionText">Gather</span></div>
+
+    <div id="craftDock" class="craft-dock">
+      <div class="craft-head"><span>Crafting</span><button id="closeCraft" aria-label="Close">×</button></div>
+      <div id="recipeList" class="recipe-list"></div>
+    </div>
+
+    <div class="bottom-bar">
+      <button id="craftBtn" class="action-btn"><span>⌘</span><b>CRAFT</b><kbd>C</kbd></button>
+      <button id="useBtn" class="action-btn"><span>▣</span><b>USE ITEM</b><kbd>F</kbd></button>
+      <button id="gatherBtn" class="action-btn gather"><span>◇</span><b>GATHER</b><kbd>E</kbd></button>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <div id="pauseScreen" class="overlay hidden"><div class="modal"><small>EXPEDITION</small><h1>Paused</h1><button id="resumeBtn">RETURN TO ISLAND</button><button id="restartBtn" class="secondary">Restart expedition</button></div></div>
+    <div id="deathScreen" class="overlay hidden"><div class="modal"><small>EXPEDITION ENDED</small><h1 id="endingTitle">Lost at sea</h1><p id="endingText">The island is unforgiving.</p><button id="retryBtn">TRY AGAIN</button></div></div>
+
+    <div class="touch-controls" id="touchControls">
+      <div class="joystick" id="joystick"><i id="stick"></i></div>
+      <button id="touchGather">GATHER</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
